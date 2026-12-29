@@ -1,0 +1,7 @@
+node_modules/
+.local-mysql/
+.env
+.env.*
+coverage/
+*.log
+package-lock.json

@@ -1,0 +1,132 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width,initial-scale=1" />
+    <title>Triage — Issue workspace</title>
+    <link rel="stylesheet" href="/styles.css" />
+    <script defer src="/app.js"></script>
+  </head>
+  <body class="signed-out">
+    <section id="login-screen" class="login-screen">
+      <div class="login-card">
+        <div class="brand"><span class="logo">≋</span> triage.</div>
+        <div class="eyebrow">YOUR TEAM. ONE CLEAR PLAN.</div>
+        <h1>Welcome to your workspace.</h1>
+        <p>Sign in to report, prioritize, and move work forward.</p>
+        <form id="login-form">
+          <label
+            >Role<select name="role" id="login-role">
+              <option value="qa">QA — Report and review bugs</option>
+              <option value="lead">Lead — Triage and assign issues</option>
+              <option value="developer">Developer — View assigned work</option>
+            </select></label
+          ><label
+            >Password<input
+              name="password"
+              type="password"
+              autocomplete="current-password"
+              required
+              placeholder="Enter your password"
+          /></label>
+          <p id="login-error" role="alert"></p>
+          <button class="primary" type="submit">Sign in →</button>
+        </form>
+        <details class="demo-credentials">
+          <summary>Where are the sign-in credentials?</summary>
+          <p>
+            Passwords come from <code>QA_PASSWORD</code>, <code>LEAD_PASSWORD</code> and
+            <code>DEVELOPER_PASSWORD</code> in your local <code>.env</code>. If those are unset, the
+            defaults are <code>QaDemo123!</code>, <code>LeadDemo123!</code> and
+            <code>DevDemo123!</code>.
+          </p>
+          <small
+            >Change them in .env, then restart the server (nodemon reloads code, not .env).</small
+          >
+        </details>
+      </div>
+    </section>
+    <aside class="sidebar">
+      <a class="brand" href="/" aria-label="Triage home"
+        ><span class="logo">≋</span> triage<span class="brand-dot">.</span></a
+      >
+      <div class="workspace">
+        <span class="workspace-icon">S</span>
+        <div>Studio workspace<small>Engineering team</small></div>
+        <span>⌄</span>
+      </div>
+      <div class="nav-label">WORKSPACE</div>
+      <nav aria-label="Main navigation">
+        <button data-view="queue" class="active">
+          <span>☷</span> Triage queue <b id="nav-count">0</b></button
+        ><button data-view="board"><span>▦</span> Sprint board</button
+        ><button data-view="report"><span>⊕</span> Report a bug</button>
+      </nav>
+      <div class="sidebar-bottom">
+        <div class="team-dots">
+          <i>AK</i><i>JL</i><i>MR</i><span>Your team's next move,<br />all in one place.</span>
+        </div>
+        <div class="profile" id="user-profile">
+          <span class="avatar">PL</span>
+          <div>Parth Lamba<small>Workspace member</small></div>
+        </div>
+        <button id="logout" class="logout">Sign out ↗</button>
+      </div>
+    </aside>
+    <div class="shell">
+      <header>
+        <div class="breadcrumb">
+          Workspace <span>/</span> <strong id="crumb">Triage queue</strong>
+        </div>
+        <div class="header-actions">
+          <span class="connection" id="connection">Demo workspace</span
+          ><label class="sr-only" for="mode">Data source</label
+          ><select id="mode">
+            <option value="demo">Demo data</option>
+            <option value="live">Live API</option>
+          </select>
+        </div>
+      </header>
+      <main>
+        <div class="demo-banner" id="demo-banner">
+          <span
+            ><b>✧ Demo workspace</b> &nbsp; Explore the workflow. Changes stay in this
+            browser.</span
+          ><button id="reset">Reset demo ↺</button>
+        </div>
+        <div id="error" role="alert" hidden></div>
+        <section class="page-heading">
+          <div>
+            <div class="eyebrow">A LITTLE CLARITY. A LOT OF MOMENTUM.</div>
+            <h1 id="page-title">Good work starts with triage.</h1>
+            <p id="page-subtitle">Turn incoming bugs into a clear plan for your team.</p>
+          </div>
+          <button class="primary" id="report-button">＋ Report a bug</button>
+        </section>
+        <div id="content"></div>
+        <footer>
+          <span><span class="green-dot"></span> A calmer place to ship better software.</span
+          ><span>TRIAGE / ENGINEERING WORKSPACE</span>
+        </footer>
+      </main>
+    </div>
+    <dialog id="issue-dialog">
+      <form id="triage-form">
+        <div class="dialog-top">
+          <span class="eyebrow">ISSUE DETAILS</span
+          ><button type="button" class="icon-button" id="close-dialog" aria-label="Close dialog">
+            ×
+          </button>
+        </div>
+        <div id="issue-detail"></div>
+        <div class="form-grid">
+          <label>Assign developer<select name="assignee_id" required></select></label
+          ><label>Sprint<select name="sprint_id" required></select></label>
+        </div>
+        <p id="dialog-error" role="alert"></p>
+        <button class="primary" type="submit">Assign to sprint →</button>
+      </form>
+    </dialog>
+    <div id="toast" role="status"></div>
+  </body>
+</html>

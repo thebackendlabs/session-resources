@@ -1,0 +1,35 @@
+{
+  "name": "triage-queue",
+  "version": "1.0.0",
+  "description": "Express and MySQL API for reporting and triaging sprint issues",
+  "main": "index.js",
+  "scripts": {
+    "start": "node index.js",
+    "start:dev": "nodemon index.js",
+    "db:setup": "node scripts/db-setup.js",
+    "db:seed": "node scripts/db-seed.js",
+    "test": "node --test test/*.test.js",
+    "test:integration": "node scripts/smoke-test.js",
+    "demo": "node scripts/demo.js",
+    "prestart:dev": "node scripts/local-mysql.js",
+    "db:start": "node scripts/local-mysql.js",
+    "db:stop": "node scripts/local-mysql.js stop",
+    "format": "prettier --write .",
+    "format:check": "prettier --check ."
+  },
+  "author": "Parth Lamba",
+  "license": "ISC",
+  "dependencies": {
+    "cors": "^2.8.6",
+    "dotenv": "^18.0.10",
+    "express": "^5.3.0",
+    "mysql2": "^3.27.0"
+  },
+  "devDependencies": {
+    "nodemon": "^3.1.14",
+    "prettier": "3.10.3"
+  },
+  "engines": {
+    "node": ">=22"
+  }
+}
